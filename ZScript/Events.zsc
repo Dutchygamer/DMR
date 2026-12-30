@@ -15,7 +15,10 @@ class DMR_ReplacerHandler : EventHandler
 				// "Resurgence"
 				else if (dmr_replace_ss == 3)
 					{ a.Replacement = 'EvilMarine'; break; }
-					
+				// "Ancient Aliens"
+				else if (dmr_replace_ss == 4)
+					{ a.Replacement = 'AA_Alien'; break; }
+				
 				// "DMR - Nazis"
 				else if (dmr_replace_ss == 11)
 					{ a.Replacement = 'SSReplacer_Nazi'; break; }
@@ -37,6 +40,9 @@ class DMR_ReplacerHandler : EventHandler
 				// "Resurgence"
 				else if (dmr_replace_keen == 3)
 					{ a.Replacement = 'SuperAfrit'; break; }
+				// "Ancient Aliens"
+				else if (dmr_replace_keen == 4)
+					{ a.Replacement = 'AA_AlienGuardian'; break; }
 					
 				// "DMR"
 				else if (dmr_replace_keen == 11)

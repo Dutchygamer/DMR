@@ -1,0 +1,78 @@
+//======================================================================
+//  Original credits
+//======================================================================
+//  DECORATE: 	???
+//	Sounds:		???
+//  Sprites: 	??? (edits by ???)
+//	GLDEFs: 	n/a
+//======================================================================
+//  Additional credits
+//======================================================================
+//	ZScript:	Dutchygamer
+//======================================================================
+
+// Meant to replace Ancient Alien's Alien Guardian
+// relies on Ancient Alien's sprite replacements to display properly, so don't use in other mapsets as it will just use the (mismatching) vanilla CommanderKeen sprites
+class AA_AlienGuardian : DMR_FlyingMonsterBase
+{
+	Default
+	{
+		Tag "Alien Guardian";
+		Health 100;
+		// no gibhealth cause it already gibs
+		//Species "DMR_Lmao2";
+		Radius 16;
+		Height 56;
+		Mass 400;
+		Speed 8;
+		painchance 64;
+		SeeSound "guardian/see";
+		PainSound "weapons/bounc1";
+		Activesound "guardian/active";
+		DeathSound "guardian/death";
+		Obituary "%o couldn't evade an alien's fireball.";
+		+DONTHARMSPECIES;
+		+NOINFIGHTSPECIES;
+		+NOBLOOD;
+		+DONTGIB;
+	}
+	States 
+	{
+	Spawn: 
+		KEEN AB 10 A_Look;
+		Loop;
+	See: 
+		KEEN ABCDEF 3 A_Chase;
+		Loop;
+	Missile: 
+		KEEN GH 8 Bright A_FaceTarget;
+		KEEN I 6 BRIGHT {
+			A_SpawnProjectile("DMR_RevenantTracer",28);
+		}
+		KEEN J 6 BRIGHT;
+		KEEN I 6 BRIGHT {
+			A_SpawnProjectile("DMR_RevenantTracer",28);
+		}
+		KEEN J 6 BRIGHT;
+		KEEN I 6 BRIGHT {
+			A_SpawnProjectile("DMR_RevenantTracer",28);
+		}
+		KEEN J 6 BRIGHT;
+		KEEN HG 6 A_FaceTarget;
+		Goto See;
+	Pain: 
+		KEEN J 3; 
+		KEEN J 3 A_Pain;
+		Goto See;
+	Death:
+		KEEN KL 6 BRIGHT;
+		KEEN M 6 Bright A_Scream;
+		KEEN N 6 Bright {
+			A_Explode();
+			A_SpawnItemEx("DMR_MonsterDeathExplosion",random(-6,6),random(-6,6),random(20,30));
+		}
+		KEEN O 6 Bright A_NoBlocking;
+		KEEN PQ 6 Bright;
+		Stop;
+	} 
+}
